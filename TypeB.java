@@ -7,7 +7,7 @@ public class TypeB extends Thing{
         this.isTypeB = true; //protected variable, can modify now
     }
     //return type is void as well
-    protected void movement() {
+    public void maybeTurn(Random rand) {
         timeSinceLast = timeSinceLast + 1; //increment this since its for every 10th round we do
 
         if (timeSinceLast == 10) {

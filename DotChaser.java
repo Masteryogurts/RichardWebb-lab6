@@ -67,7 +67,7 @@ public class DotChaser {
     }
   }
 */
-  public static void step(Thing t) {
+  /*public static void step(Thing t) {
     final int[] dc = {
       0, 1, 0, -1
     }, dr = {
@@ -75,7 +75,7 @@ public class DotChaser {
     };
     t.row += dr[t.dir];
     t.col += dc[t.dir];
-  }
+  }*/
 
   
   /**
@@ -100,9 +100,9 @@ public class DotChaser {
       if( count % N == 0 ) {
 
         //implement our ThingList here using the methods we created
-        list.add(new TypeA(45, 50, 'r'));
-        list.add(new TypeB(55, 50, 'b'));
-        list.add(new TypeC(50, 50, 'y'));
+        list.addThing(new TypeA(45, 50, 'r'));
+        list.addThing(new TypeB(55, 50, 'b'));
+        list.addThing(new TypeC(50, 50, 'y'));
 
         // Add a typeA thing to the list.
         // (GEE, THAT'S A LOT OF CODE FOR JUST CREATING ONE THING)
@@ -139,8 +139,8 @@ public class DotChaser {
       System.out.println("done");
       System.out.flush();*/
       //use both methods created earlier to print the nodes and move them, I commented everything else out.
-      list.printNodes();
-      list.moveNodes();
+      list.printAll();
+      list.moveAll(null);
       // Move each thing.
       // (SEEMS LIKE A NICE MOVEALL() METHOD CALL WOULD WORK HERE)
       /*for( Node T = L; T != null; T = T.next ) {

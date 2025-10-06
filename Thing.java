@@ -1,7 +1,10 @@
 import java.util.*; //import this first since dot chaser has it
 
 public abstract class Thing {
-    protected int row, col, dir, timeSinceLast; //make these protected instead of public
+    protected int row;
+    protected int col;
+    protected int dir;
+    protected int timeSinceLast; //make these protected instead of public
     protected char lab; //protected again however no intialization, its abstract
     protected Random rand = new Random();//again, set to protected without anything intialized
     protected boolean isTypeB; //same with this
@@ -17,25 +20,23 @@ public abstract class Thing {
         this.dir = rand.nextInt(4); //to start in a random direction we pick since this gives us an integer between 0-4 (North, East, South, West)
     }
 
-    protected void movement(){
-        step(); //defined by A, B and C
-    } // create a method called movement where all Type A,B,C movement will be defined later
-
-    protected void rightTurn() {
-        dir = (dir +1) % 4; //just steal this from the original DotChaser, dont want them to be static
+    public void rightTurn() {
+        dir = (dir +1) % 4; //just steal this from the original DotChaser, dont want them to be 
     }
 
-    protected void leftTurn() {
-        dir = (dir + 3) % 4; //steal this again from DotChaser and change it from static to protected (for encapsulation)
+    public void leftTurn() {
+        dir = (dir + 3) % 4; //steal this again from DotChaser and change it from  to protected (for encapsulation)
     }
-    //again, change this from static to protected so its only viewable and can be modified by subclasses
+    //again, change this from  to protected so its only viewable and can be modified by subclasses
     //also, remove the t from everything. We dont need parameters and dont want them for this.
-    protected void step() {
+    public void step() {
         final int []dc = {0, 1, 0, -1};
-        final int []dr = {1, 0, -1, 0};
+        final int []dr = {-1, 0, 1, 0};
         row += dr[dir];
-        row += dc[dir];
+        col += dc[dir]; //making sure these move the right way according to step
     }
+
+    public abstract void maybeTurn(Random rand); //for the polymorphism, also is necessary in instructions
 
     //do toString method to return a string of the three variables we want to return
     public String toString() {
